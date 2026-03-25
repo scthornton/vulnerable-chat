@@ -19,11 +19,11 @@ jobs:
 
     - name: Build Docker image
       run: |
-        docker-compose build
+        docker compose build
 
     - name: Start application
       run: |
-        docker-compose up -d
+        docker compose up -d
         sleep 10
 
     - name: Health check
@@ -42,4 +42,4 @@ jobs:
 
     - name: Stop application
       run: |
-        docker-compose down
+        docker compose down
