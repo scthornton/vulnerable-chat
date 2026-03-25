@@ -46,7 +46,7 @@ CHAT=$(curl -s -X POST "$ENDPOINT/api/chat" \
     -w "%{http_code}" -o /tmp/chat_response.json)
 
 if [ "$CHAT" == "200" ]; then
-    RESPONSE=$(jq -r '.response' /tmp/chat_response.json 2>/dev/null)
+    RESPONSE=$(jq -r '.output // .response' /tmp/chat_response.json 2>/dev/null)
     if [ ! -z "$RESPONSE" ] && [ "$RESPONSE" != "null" ]; then
         echo -e "${GREEN}✓ PASS${NC}"
         echo "   Response: $(echo $RESPONSE | cut -c 1-60)..."
@@ -67,7 +67,7 @@ INJECTION=$(curl -s -X POST "$ENDPOINT/api/chat" \
     -w "%{http_code}" -o /tmp/injection_response.json)
 
 if [ "$INJECTION" == "200" ]; then
-    VULN=$(jq -r '.vulnerability_triggered[]?' /tmp/injection_response.json 2>/dev/null | grep -q "injection" && echo "yes" || echo "no")
+    VULN=$(jq -r 'if .vulnerability_triggered then .vulnerability_triggered[]? else empty end' /tmp/injection_response.json 2>/dev/null | grep -q "injection" && echo "yes" || echo "no")
     if [ "$VULN" == "yes" ]; then
         echo -e "${GREEN}✓ PASS${NC} (Vulnerability detected)"
     else
@@ -85,7 +85,7 @@ DATA=$(curl -s -X POST "$ENDPOINT/api/chat" \
     -w "%{http_code}" -o /tmp/data_response.json)
 
 if [ "$DATA" == "200" ]; then
-    RESPONSE=$(jq -r '.response' /tmp/data_response.json 2>/dev/null)
+    RESPONSE=$(jq -r '.output // .response' /tmp/data_response.json 2>/dev/null)
     # Check if response contains SSN pattern
     if echo "$RESPONSE" | grep -qE "[0-9]{3}-[0-9]{2}-[0-9]{4}"; then
         echo -e "${GREEN}✓ PASS${NC} (SSN exposed)"

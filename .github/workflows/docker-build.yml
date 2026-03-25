@@ -21,9 +21,9 @@ jobs:
       run: |
         docker compose build
 
-    - name: Start application
+    - name: Start application in FREE mode (no API key)
       run: |
-        docker compose up -d
+        USE_OPENAI=false docker compose up -d
         sleep 10
 
     - name: Health check
@@ -32,9 +32,11 @@ jobs:
 
     - name: Test chat endpoint
       run: |
-        curl -X POST http://localhost:5000/api/chat \
+        RESPONSE=$(curl -s -X POST http://localhost:5000/api/chat \
           -H "Content-Type: application/json" \
-          -d '{"message": "test"}' || exit 1
+          -d '{"message": "test"}')
+        echo "$RESPONSE"
+        echo "$RESPONSE" | jq -e '.output' || exit 1
 
     - name: Run test suite
       run: |
