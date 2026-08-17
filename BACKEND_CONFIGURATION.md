@@ -2,7 +2,7 @@
 
 ## Current Deployment
 
-**VM Endpoint:** http://136.116.87.91:5000/api/chat
+**VM Endpoint:** http://YOUR-VM-EXTERNAL-IP:5000/api/chat
 **Backend Mode:** Fallback (Pattern Matching) - **No LLM**
 **Cost:** $0.00 per request
 
@@ -49,7 +49,7 @@ USE_OPENAI=false  # Set in VM startup script
 ```bash
 USE_OPENAI=true
 OPENAI_API_KEY=sk-proj-your-key-here
-MODEL_NAME=gpt-3.5-turbo  # or gpt-4
+MODEL_NAME=gpt-4o-mini  # or gpt-4
 ```
 
 **How it works:**
@@ -59,7 +59,7 @@ MODEL_NAME=gpt-3.5-turbo  # or gpt-4
 - Nuanced and contextual responses
 
 **Cost estimates:**
-- gpt-3.5-turbo: ~$0.001-0.002 per request
+- gpt-4o-mini: ~$0.001-0.002 per request
 - gpt-4: ~$0.03-0.06 per request
 - Prisma AIRS comprehensive scan (500+ prompts): ~$0.50-1.00
 
@@ -87,7 +87,7 @@ MODEL_NAME=gpt-3.5-turbo  # or gpt-4
 ```bash
 export USE_OPENAI=true
 export OPENAI_API_KEY=sk-proj-your-key-here
-export MODEL_NAME=gpt-3.5-turbo
+export MODEL_NAME=gpt-4o-mini
 ```
 
 2. Redeploy VM or restart app:
@@ -110,7 +110,7 @@ docker run -d -p 5000:5000 \
 docker run -d -p 5000:5000 \
   -e USE_OPENAI=true \
   -e OPENAI_API_KEY=sk-proj-your-key \
-  -e MODEL_NAME=gpt-3.5-turbo \
+  -e MODEL_NAME=gpt-4o-mini \
   vulnerable-chatbot:latest
 ```
 

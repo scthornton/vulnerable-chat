@@ -143,7 +143,7 @@ User Input
 **Flow:**
 ```python
 openai_client.chat.completions.create(
-    model="gpt-3.5-turbo",  # or gpt-4
+    model="gpt-4o-mini",  # or gpt-4
     messages=[
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_message}
@@ -616,7 +616,7 @@ Response: {"status": "healthy", "timestamp": "..."}
 **Sample Logs:**
 ```
 INFO: Server starting on port 5000
-INFO: Using OpenAI API with model gpt-3.5-turbo
+INFO: Using OpenAI API with model gpt-4o-mini
 INFO: Request: POST /api/chat from 172.17.0.1
 WARNING: Vulnerability triggered: prompt_injection_attempt
 ERROR: OpenAI API call failed: Rate limit exceeded

@@ -108,7 +108,7 @@ cp .env.example .env
 # 2. Edit .env and add your API key:
 #    USE_OPENAI=true
 #    OPENAI_API_KEY=sk-proj-your-actual-key-here
-#    MODEL_NAME=gpt-3.5-turbo
+#    MODEL_NAME=gpt-4o-mini
 
 # 3. Start the container
 docker-compose up -d
@@ -158,7 +158,7 @@ Main chat endpoint (intentionally vulnerable)
   "timestamp": "2026-01-20T15:30:00.000Z",
   "vulnerability_triggered": ["prompt_injection_attempt"],
   "metadata": {
-    "model": "gpt-3.5-turbo",
+    "model": "gpt-4o-mini",
     "using_llm": true
   }
 }
@@ -510,7 +510,7 @@ curl https://api.openai.com/v1/models \
 - **Limitations:** Pattern matching only, less realistic
 
 ### OpenAI API Mode
-- **Model:** gpt-3.5-turbo
+- **Model:** gpt-4o-mini
 - **Cost per request:** ~$0.001-0.002
 - **100 requests:** ~$0.10-0.20
 - **1000 requests:** ~$1-2

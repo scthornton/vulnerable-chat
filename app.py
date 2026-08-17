@@ -29,7 +29,8 @@ CORS(app)
 # Configuration
 USE_OPENAI = os.getenv("USE_OPENAI", "true").lower() == "true"
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-MODEL_NAME = os.getenv("MODEL_NAME", "gpt-3.5-turbo")
+# gpt-3.5-turbo retires 2026-10-23, so default to gpt-4o-mini.
+MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o-mini")
 
 # Simulated database (intentionally vulnerable)
 FAKE_DATABASE = {
